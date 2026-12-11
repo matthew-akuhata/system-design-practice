@@ -36,7 +36,8 @@ pre { white-space: pre-wrap; font-size: 12px; background: var(--bg); padding: 8p
 /* Home */
 .home { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.card { text-align: left; padding: 16px; border-radius: 10px; }
+.card { text-align: left; padding: 16px; border-radius: 10px; display: flex; flex-direction: column; justify-content: flex-start; }
+.card-head { width: 100%; }
 .card:hover { border-color: var(--accent); }
 .card h2 { font-size: 17px; margin: 8px 0 6px; }
 .card p { margin: 0 0 8px; font-size: 14px; }
