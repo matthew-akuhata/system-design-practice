@@ -1,0 +1,26 @@
+{
+  "problemId": "url-shortener",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-scale", "weight": 2, "point": "Asked about scale, read/write ratio and retention before choosing storage", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated redirects per second (average and peak) and storage over 5 years", "evidence": "design.estimates" },
+    { "id": "api", "weight": 1, "point": "Defined create and redirect endpoints, including the redirect status code", "evidence": "design.api" },
+    { "id": "id-generation", "weight": 3, "point": "Collision-free code generation across servers (counter ranges, Snowflake-style IDs or hash with collision check), with base62 length justified", "evidence": "design.components / tradeoffs" },
+    { "id": "enumeration", "weight": 1, "point": "Addressed guessable sequential codes (shuffle, random, or encrypted counter)", "evidence": "tradeoffs or notes" },
+    { "id": "kv-store", "weight": 2, "point": "Key-value or partitioned store keyed by short code, with reason", "evidence": "design.dataModel / components" },
+    { "id": "cache", "weight": 2, "point": "Cache (and ideally CDN or edge) in front of the redirect read path, with hot-key handling", "evidence": "design.components" },
+    { "id": "read-write-split", "weight": 2, "point": "Redirect path independent of the create path so redirects survive write outages", "evidence": "design.connections" },
+    { "id": "async-analytics", "weight": 2, "point": "Click counting off the critical path via a queue or stream, aggregated later", "evidence": "design.connections (async)" },
+    { "id": "301-vs-302", "weight": 1, "point": "Explained 301 versus 302 and its effect on analytics and caching", "evidence": "transcript or tradeoffs" },
+    { "id": "failures", "weight": 2, "point": "Covered cache failure, store failure and a hot link spike", "evidence": "transcript or notes" },
+    { "id": "expiry", "weight": 1, "point": "Handled expiry or cleanup of old links", "evidence": "notes" }
+  ]
+}
