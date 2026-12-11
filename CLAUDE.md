@@ -90,7 +90,9 @@ After writing the file, give a short spoken-style debrief in the chat.
 
 ## Working on the app itself
 
-Stack: Vite, React, TypeScript, React Flow (`@xyflow/react`), Zustand, Zod. The file bridge
+Stack: Vite, React, TypeScript, React Flow (`@xyflow/react`), Radix Themes (UI components and
+design tokens: use its components and `--gray-*`, `--accent-*`, `--space-*` variables rather
+than raw colours), lucide-react icons, Zod. The file bridge
 is `vite-plugins/fileBridge.ts` and only serves `sessions/` and `problems/`. Keep the
 component type list in `src/schema/design.ts` closed: grading depends on it. Run
 `npx tsc -b` and `npm run build` before committing.

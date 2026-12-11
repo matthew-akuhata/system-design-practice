@@ -1,5 +1,11 @@
 export type Level = 'Warm-up' | 'Medium' | 'Hard'
 
+export const LEVEL_COLOR: Record<Level, 'green' | 'amber' | 'tomato'> = {
+  'Warm-up': 'green',
+  Medium: 'amber',
+  Hard: 'tomato',
+}
+
 export interface ProblemInfo {
   id: string
   title: string
