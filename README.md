@@ -17,7 +17,7 @@ npm run dev     # http://localhost:5180
 
 In the Claude desktop app, the Browser pane can start it from `.claude/launch.json`.
 
-## The 10 systems
+## The 20 systems
 
 1. URL shortener (warm-up)
 2. Chat messaging
@@ -29,6 +29,18 @@ In the Claude desktop app, the Browser pane can start it from `.claude/launch.js
 8. AI customer support agent
 9. Q&A over company documents
 10. Background coding agent
+11. API rate limiter (warm-up)
+12. Search autocomplete
+13. Notification system
+14. Web crawler
+15. File storage and sync
+16. Distributed cache
+17. Distributed job scheduler
+18. Payment system
+19. Ad click aggregator
+20. LLM chat service
 
-Only the URL shortener has interviewer content so far. See `CLAUDE.md` for how the pieces
-fit together and [the plan](https://claude.ai/artifact/U9uPxaAhGqKA1oWDMfEcB3).
+The URL shortener and systems 11 to 20 have interviewer notes and a rubric; 2 to 10 do not
+yet. [docs/problem-research.md](docs/problem-research.md) says why 11 to 20 were chosen.
+
+See `CLAUDE.md` for how the pieces fit together and [the plan](https://claude.ai/artifact/U9uPxaAhGqKA1oWDMfEcB3).

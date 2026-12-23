@@ -1,0 +1,26 @@
+{
+  "problemId": "payment-system",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-money-flow", "weight": 2, "point": "Asked who moves the money, what happens on a timeout, and about refunds, payouts and audit", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated payment rate and 7 years of storage, and saw that throughput is modest and correctness is the hard part", "evidence": "design.estimates" },
+    { "id": "api-idempotency", "weight": 3, "point": "Idempotency key on charge and refund, stored under a unique constraint with the request fingerprint and response, covering two requests at once", "evidence": "design.api / dataModel" },
+    { "id": "state-machine", "weight": 2, "point": "Explicit payment states with allowed transitions, including an unknown or pending state", "evidence": "design.dataModel / notes" },
+    { "id": "processor-timeout", "weight": 3, "point": "Treated a timeout as unknown, not failed: saved intent before the call, reused the same reference, and resolved by lookup", "evidence": "design.connections / transcript" },
+    { "id": "ledger", "weight": 3, "point": "Append-only double-entry ledger, with amounts in whole minor units and balances derived from entries", "evidence": "design.dataModel" },
+    { "id": "consistency", "weight": 2, "point": "Relational or otherwise transactional store for payments and ledger, with reason and a partition plan that handles the largest merchant", "evidence": "design.components / tradeoffs" },
+    { "id": "outbox-webhooks", "weight": 2, "point": "Events published through an outbox or change log; webhooks signed, retried with backoff, and possibly repeated or out of order", "evidence": "design.connections" },
+    { "id": "reconciliation", "weight": 2, "point": "Daily comparison with the processor's settlement file, with alerts and an owner for mismatches", "evidence": "design.components" },
+    { "id": "refunds-payouts", "weight": 1, "point": "Refunds and payouts as their own ledger movements, with a payout that cannot run twice", "evidence": "design.dataModel / notes" },
+    { "id": "card-data", "weight": 1, "point": "Card data tokenised by the processor or an isolated vault, keeping it out of the main services", "evidence": "design.components / notes" },
+    { "id": "failures", "weight": 1, "point": "Covered processor outage and database failover, and chose what to refuse when unsure", "evidence": "transcript or tradeoffs" }
+  ]
+}

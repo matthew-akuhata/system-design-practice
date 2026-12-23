@@ -1,0 +1,26 @@
+{
+  "problemId": "job-scheduler",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-semantics", "weight": 2, "point": "Asked about timing accuracy, run length, and whether a missed or a double run is worse", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated average and midnight run rates and the workers needed from run length", "evidence": "design.estimates" },
+    { "id": "data-model", "weight": 2, "point": "Separated schedules from individual runs, with a status history for each run", "evidence": "design.dataModel" },
+    { "id": "due-index", "weight": 3, "point": "Found due jobs with an index or bucket on next run time, sharded so that one minute does not become a hot spot", "evidence": "design.dataModel / components" },
+    { "id": "scheduler-ha", "weight": 2, "point": "Several schedulers without double dispatch (partition ownership, leader election or conditional update)", "evidence": "design.components / transcript" },
+    { "id": "schedule-execute-split", "weight": 2, "point": "Queue between deciding a run is due and executing it, with workers scaled separately", "evidence": "design.components / connections" },
+    { "id": "no-lost-runs", "weight": 2, "point": "Closed the gap between marking a run dispatched and queueing it (outbox, or a sweep for stuck runs)", "evidence": "design.connections / transcript" },
+    { "id": "leases", "weight": 2, "point": "Lease with heartbeats for running jobs, including the 6-hour ones, and a stale worker blocked from reporting success", "evidence": "notes or transcript" },
+    { "id": "idempotency", "weight": 2, "point": "Said that exactly-once execution is not possible in general, and gave jobs a stable run id to detect repeats", "evidence": "tradeoffs or transcript" },
+    { "id": "spike", "weight": 1, "point": "Handled midnight: early loading, jitter, priority and scaling ahead of time", "evidence": "notes or transcript" },
+    { "id": "isolation", "weight": 1, "point": "Per-team quotas or fair queues", "evidence": "design.components" },
+    { "id": "retries-missed", "weight": 1, "point": "Retry limits with backoff, a place for repeated failures, and a policy for runs missed in an outage", "evidence": "design.components / notes" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "problemId": "rate-limiter",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-rules", "weight": 2, "point": "Asked what limits are keyed on, whether bursts are allowed and how exact the count must be", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated check volume and counter memory (active keys times bytes per key), and saw that memory is small but operations per second are not", "evidence": "design.estimates" },
+    { "id": "algorithm", "weight": 3, "point": "Chose an algorithm (token bucket, sliding window counter, fixed window) and compared it with one alternative on burst behaviour and memory", "evidence": "design.tradeoffs" },
+    { "id": "placement", "weight": 1, "point": "Placed the check at the gateway or in middleware before expensive work, with reason", "evidence": "design.components" },
+    { "id": "atomicity", "weight": 3, "point": "Made check-and-decrement atomic across servers (Lua script, atomic increment or single owner), naming the race it avoids", "evidence": "design.components / transcript" },
+    { "id": "sharding", "weight": 2, "point": "Sharded counters by key and handled the one very large customer (local token batches, split counters)", "evidence": "design.components / notes" },
+    { "id": "latency", "weight": 1, "point": "Kept the check within the 5 ms budget (same-region store, pooled connections, local pre-check)", "evidence": "notes or transcript" },
+    { "id": "fail-open", "weight": 2, "point": "Chose fail open when the store is down, with a timeout and a local fallback, and said what risk that carries", "evidence": "tradeoffs or transcript" },
+    { "id": "response", "weight": 1, "point": "Returned 429 with Retry-After or limit headers, and expected clients to back off with jitter", "evidence": "design.api" },
+    { "id": "expensive-endpoints", "weight": 1, "point": "Separate limit for costly endpoints (concurrency limit or weighted tokens)", "evidence": "design.api / notes" },
+    { "id": "multi-region", "weight": 1, "point": "Explained per-region versus global counting and the overshoot each allows", "evidence": "tradeoffs" },
+    { "id": "rollout", "weight": 2, "point": "Rules changeable without a deploy, launched in log-only mode first, with metrics and a kill switch", "evidence": "notes or transcript" }
+  ]
+}

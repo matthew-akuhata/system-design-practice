@@ -16,7 +16,7 @@ export interface ProblemInfo {
 }
 
 /**
- * The 10 practice systems. Per-problem content (interviewer facts, rubric, example
+ * The practice systems. Per-problem content (interviewer facts, rubric, example
  * solution) lives in problems/<id>/; a problem is playable once that folder exists.
  */
 export const PROBLEMS: ProblemInfo[] = [
@@ -101,6 +101,95 @@ export const PROBLEMS: ProblemInfo[] = [
       "Design a coding agent platform like Cursor's background agents or Claude Code running in the cloud. A developer assigns a task; the agent works on the repository on its own and opens a pull request.",
     concepts: 'Sandboxes, long-running durable runs, cost control, prompt injection',
     source: 'Guide, Design 3',
+  },
+  {
+    id: 'rate-limiter',
+    title: 'API rate limiter',
+    level: 'Warm-up',
+    prompt:
+      "Design a rate limiter for a public API like Stripe's or GitHub's that stops any one customer from overwhelming the service.",
+    concepts: 'Token bucket, shared counters, atomicity, fail open vs closed, multi-region',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'search-autocomplete',
+    title: 'Search autocomplete',
+    level: 'Medium',
+    prompt:
+      'Design the suggestions that appear under a search box as someone types, like Google or Amazon search.',
+    concepts: 'Prefix index, precomputed top-k, layered caching, trending freshness, content filtering',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'notification-system',
+    title: 'Notification system',
+    level: 'Medium',
+    prompt:
+      'Design a service that sends push, email and SMS notifications to users on behalf of many internal teams.',
+    concepts: 'Fan-out, priority queues, deduplication, provider limits, user preferences',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'web-crawler',
+    title: 'Web crawler',
+    level: 'Medium',
+    prompt: 'Design a web crawler that downloads billions of pages to build a search index.',
+    concepts: 'URL frontier, politeness, deduplication, crawler traps, recrawl scheduling',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'file-sync',
+    title: 'File storage and sync',
+    level: 'Medium',
+    prompt:
+      "Design a file storage service like Dropbox or Google Drive that keeps a person's files in sync across their devices.",
+    concepts: 'Chunking, content hashing, metadata vs blocks, change notification, conflicts',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'distributed-cache',
+    title: 'Distributed cache',
+    level: 'Medium',
+    prompt:
+      'Design a distributed in-memory cache like Memcached or Redis Cluster that many services share.',
+    concepts: 'Consistent hashing, eviction, replication, hot keys, stampedes, invalidation',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'job-scheduler',
+    title: 'Distributed job scheduler',
+    level: 'Medium',
+    prompt:
+      'Design a service that runs jobs at a set time or on a repeating schedule, like a company-wide cron.',
+    concepts: 'Due-job index, leases, at-least-once execution, idempotency, load spikes',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'payment-system',
+    title: 'Payment system',
+    level: 'Hard',
+    prompt:
+      'Design a payment system like Stripe that lets online merchants charge customers and receive payouts.',
+    concepts: 'Idempotency, state machines, double-entry ledger, webhooks, reconciliation',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'ad-click-aggregator',
+    title: 'Ad click aggregator',
+    level: 'Hard',
+    prompt:
+      'Design a system that counts clicks on ads and shows advertisers near real-time reports.',
+    concepts: 'Stream processing, windowing, deduplication, late events, reconciliation, OLAP',
+    source: 'Research, December 2026',
+  },
+  {
+    id: 'llm-chat-service',
+    title: 'LLM chat service',
+    level: 'Hard',
+    prompt:
+      'Design a consumer AI chat service like ChatGPT or Claude, including how the models are served.',
+    concepts: 'Token streaming, GPU scheduling, batching, prefix caching, context limits, cost control',
+    source: 'Research, December 2026',
   },
 ]
 

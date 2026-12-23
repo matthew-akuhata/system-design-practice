@@ -1,0 +1,26 @@
+{
+  "problemId": "notification-system",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-kinds", "weight": 2, "point": "Asked about channels, urgency classes, campaign size and tolerance of duplicates or losses", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated average and campaign rates and compared the campaign with the provider quota", "evidence": "design.estimates" },
+    { "id": "api", "weight": 1, "point": "Send endpoint that accepts an idempotency key and returns quickly with an id, plus status lookup", "evidence": "design.api" },
+    { "id": "async-queues", "weight": 2, "point": "Durable queue between accepting and sending, with separate workers per channel", "evidence": "design.components / connections" },
+    { "id": "priority-isolation", "weight": 3, "point": "Transactional and marketing traffic isolated (separate queues and reserved workers), not only ordered", "evidence": "design.components" },
+    { "id": "fan-out", "weight": 2, "point": "Campaign expanded into per-user messages in batches by workers, resumable after a crash", "evidence": "design.components / notes" },
+    { "id": "dedup", "weight": 2, "point": "Deduplicated by key, and was honest that a crash after the provider accepts can still cause a duplicate", "evidence": "design.dataModel / transcript" },
+    { "id": "provider-limits", "weight": 2, "point": "Paced sends to each provider's quota, honoured retry-after, and backed off with jitter", "evidence": "design.components / notes" },
+    { "id": "retries-dlq", "weight": 1, "point": "Limited retries by error type, with a dead-letter queue and message expiry (no late login codes)", "evidence": "design.components" },
+    { "id": "provider-failover", "weight": 1, "point": "Circuit breaker and second SMS provider, with the duplicate risk of switching noted", "evidence": "tradeoffs" },
+    { "id": "preferences", "weight": 2, "point": "Checked preferences and quiet hours close to send time, not only when the campaign was created", "evidence": "design.connections / notes" },
+    { "id": "tokens-tracking", "weight": 1, "point": "Removed dead device tokens and recorded delivery status from provider callbacks", "evidence": "design.dataModel" }
+  ]
+}

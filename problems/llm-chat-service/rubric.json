@@ -1,0 +1,26 @@
+{
+  "problemId": "llm-chat-service",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-latency", "weight": 2, "point": "Asked about reply and context length, first-token versus total latency, plans and GPU limits", "evidence": "transcript" },
+    { "id": "estimates", "weight": 2, "point": "Estimated tokens per second at peak and turned that into a GPU server count", "evidence": "design.estimates" },
+    { "id": "streaming", "weight": 2, "point": "Streamed tokens by server-sent events or WebSocket, with stop, and a reply that survives a lost connection", "evidence": "design.api / connections" },
+    { "id": "conversation-store", "weight": 1, "point": "Conversations and messages stored by conversation id, with the user message saved before generation starts", "evidence": "design.dataModel" },
+    { "id": "gateway-split", "weight": 2, "point": "Separated the stateless chat service from the model serving tier through a model gateway or router", "evidence": "design.components" },
+    { "id": "batching", "weight": 3, "point": "Continuous batching on the GPU, and the trade between throughput and per-user speed", "evidence": "notes or transcript" },
+    { "id": "prefix-cache", "weight": 2, "point": "Reused attention cache for earlier turns and the system prompt, with routing that favours the server holding it without overloading that server", "evidence": "design.components / tradeoffs" },
+    { "id": "admission", "weight": 3, "point": "Queue with priority for paying users, limits counted in tokens, and a clear choice when full: wait, smaller model or refuse", "evidence": "design.components / tradeoffs" },
+    { "id": "context-limit", "weight": 1, "point": "Handled conversations longer than the context window (truncate or summarise), with what is lost", "evidence": "tradeoffs" },
+    { "id": "safety", "weight": 1, "point": "Checked input and output, and explained how output checks work while streaming", "evidence": "design.components" },
+    { "id": "failures", "weight": 2, "point": "Covered a GPU server dying mid-reply, a slow rollout of a new model version, and retries that do not double the load", "evidence": "transcript or notes" },
+    { "id": "cost-observability", "weight": 1, "point": "Tracked first-token time, tokens per second, GPU use, cost per message and answer quality", "evidence": "notes or transcript" }
+  ]
+}
