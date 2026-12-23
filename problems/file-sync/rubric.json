@@ -1,0 +1,26 @@
+{
+  "problemId": "file-sync",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-scope", "weight": 2, "point": "Asked about file sizes, sharing, offline edits, conflicts and version history", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated total storage, number of file records and changes per second", "evidence": "design.estimates" },
+    { "id": "metadata-block-split", "weight": 3, "point": "Kept file metadata in a transactional store and contents in blob storage, with separate paths for each", "evidence": "design.components" },
+    { "id": "chunking", "weight": 3, "point": "Split files into blocks identified by content hash, so only changed blocks upload and uploads can resume", "evidence": "design.dataModel / notes" },
+    { "id": "chunk-tradeoff", "weight": 1, "point": "Compared fixed-size with content-defined blocks, or discussed block size", "evidence": "tradeoffs" },
+    { "id": "direct-upload", "weight": 1, "point": "Clients transfer blocks straight to storage with short-lived signed URLs or a block service, not through the metadata service", "evidence": "design.connections" },
+    { "id": "commit-order", "weight": 2, "point": "Contents stored before the metadata commit, so no file record points at missing blocks", "evidence": "design.connections / transcript" },
+    { "id": "change-log", "weight": 2, "point": "Ordered change log per user or folder with a cursor, so a device catches up from where it left off", "evidence": "design.dataModel" },
+    { "id": "notify", "weight": 1, "point": "Told online devices to fetch changes through long poll or WebSocket, with the log as the source of truth", "evidence": "design.connections" },
+    { "id": "conflicts", "weight": 2, "point": "Detected conflicts by comparing the base version and kept both copies", "evidence": "tradeoffs or transcript" },
+    { "id": "sharing", "weight": 1, "point": "Shared folder modelled once and checked for access, instead of copied per member", "evidence": "design.dataModel" },
+    { "id": "durability-cleanup", "weight": 1, "point": "Replication or erasure coding, versions kept for 30 days, and safe cleanup of unreferenced blocks", "evidence": "design.components / notes" }
+  ]
+}

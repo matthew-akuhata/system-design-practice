@@ -1,0 +1,26 @@
+{
+  "problemId": "search-autocomplete",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-ranking", "weight": 2, "point": "Asked about ranking, freshness, personalisation and languages before designing", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated suggestion requests per second (several per search) and index size", "evidence": "design.estimates" },
+    { "id": "read-write-split", "weight": 2, "point": "Separated the low-latency serving path from the pipeline that builds suggestions", "evidence": "design.connections" },
+    { "id": "prefix-index", "weight": 3, "point": "Prefix structure (trie, prefix-to-list table or finite-state index) with the top suggestions precomputed per prefix, and why not scan at request time", "evidence": "design.dataModel / components" },
+    { "id": "pipeline", "weight": 2, "point": "Aggregated search logs through a stream or batch job, with decay or time windows, dropping rare queries", "evidence": "design.components" },
+    { "id": "trending", "weight": 3, "point": "Fast path for trending queries within 10 minutes, merged with the slower popularity index", "evidence": "design.components / tradeoffs" },
+    { "id": "cache-layers", "weight": 2, "point": "Client, CDN or edge and server caching for short prefixes, with a stated expiry", "evidence": "design.components" },
+    { "id": "client-behaviour", "weight": 1, "point": "Debounce, cancelling or ignoring out-of-date responses, and reuse of earlier results", "evidence": "notes" },
+    { "id": "sharding", "weight": 1, "point": "Replicated or sharded the index, and dealt with uneven prefixes", "evidence": "design.components / notes" },
+    { "id": "filtering", "weight": 2, "point": "Blocklist applied when building and again when serving, so that a removal takes effect within minutes", "evidence": "design.components / transcript" },
+    { "id": "safe-swap", "weight": 1, "point": "New index versions built aside and swapped in atomically, with rollback", "evidence": "notes or transcript" },
+    { "id": "failures", "weight": 1, "point": "Suggestions fail quietly under a tight timeout and search still works", "evidence": "notes or transcript" }
+  ]
+}

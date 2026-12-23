@@ -1,0 +1,26 @@
+{
+  "problemId": "distributed-cache",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-guarantees", "weight": 2, "point": "Asked about acceptable staleness, data loss, item size and read/write ratio", "evidence": "transcript" },
+    { "id": "estimates", "weight": 2, "point": "Estimated node count from both memory and operations per second, and said which one is the limit", "evidence": "design.estimates" },
+    { "id": "partitioning", "weight": 3, "point": "Consistent hashing with virtual nodes, or fixed hash slots, and why plain modulo fails when nodes change", "evidence": "design.components / tradeoffs" },
+    { "id": "routing", "weight": 1, "point": "Chose client library, proxy or server-side routing, and how each learns the current node list", "evidence": "design.components / tradeoffs" },
+    { "id": "node-internals", "weight": 2, "point": "Explained the structure inside a node: hash table plus eviction order, both constant time, and memory fragmentation or threading", "evidence": "notes or transcript" },
+    { "id": "eviction-expiry", "weight": 1, "point": "Eviction policy (LRU, LFU or approximation) and how expired items are removed", "evidence": "design.tradeoffs / notes" },
+    { "id": "hot-key", "weight": 2, "point": "Handled one key above a node's capacity (local cache in the client, or copies of the key)", "evidence": "design.components / transcript" },
+    { "id": "stampede", "weight": 2, "point": "Stopped many misses hitting the database together (lease, single flight, early refresh or jittered expiry)", "evidence": "notes or transcript" },
+    { "id": "invalidation", "weight": 2, "point": "Wrote to the database first then deleted the cached value, and covered the race that leaves an old value behind", "evidence": "tradeoffs or transcript" },
+    { "id": "replication-failover", "weight": 2, "point": "Detected node failure and protected the database (replicas or spare nodes), with the lag or cost that brings", "evidence": "design.components" },
+    { "id": "tenancy", "weight": 1, "point": "Isolated teams by quota, pool or namespace", "evidence": "design.components / notes" },
+    { "id": "observability", "weight": 1, "point": "Named what to watch: hit rate, evictions, latency, hottest keys and load per node", "evidence": "notes or transcript" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "problemId": "ad-click-aggregator",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-accuracy", "weight": 2, "point": "Asked about freshness, billing accuracy, duplicates, late events and query shapes", "evidence": "transcript" },
+    { "id": "estimates", "weight": 1, "point": "Estimated peak events per second, raw storage, and the number of per-minute rows", "evidence": "design.estimates" },
+    { "id": "click-path", "weight": 2, "point": "Server-side redirect that records the click durably without waiting for reporting, so the click is neither lost nor skipped", "evidence": "design.connections" },
+    { "id": "stream-ingest", "weight": 2, "point": "Durable replayable log between ingestion and aggregation, with a retention period", "evidence": "design.components" },
+    { "id": "aggregation", "weight": 3, "point": "Per-minute aggregation in a stream processor by event time, not arrival time", "evidence": "design.components" },
+    { "id": "late-events", "weight": 2, "point": "Watermark or allowed lateness, with a way to correct totals for events up to 24 hours late", "evidence": "notes or transcript" },
+    { "id": "dedup", "weight": 2, "point": "Deduplicated on a signed impression id, with a bounded time window and a view on the memory needed", "evidence": "design.dataModel / transcript" },
+    { "id": "exactly-once", "weight": 2, "point": "Explained correct totals after a restart: checkpoints with transactional or idempotent writes", "evidence": "tradeoffs or transcript" },
+    { "id": "hot-ad", "weight": 2, "point": "Split a hot ad across partitions and merged partial counts", "evidence": "design.components / notes" },
+    { "id": "olap-store", "weight": 2, "point": "Column-oriented analytics store with roll-ups by hour and day, and why not query raw events", "evidence": "design.components / dataModel" },
+    { "id": "reconciliation", "weight": 2, "point": "Raw events archived in blob storage and recounted in batch, with bills taken from the corrected figures", "evidence": "design.components / tradeoffs" },
+    { "id": "failures", "weight": 1, "point": "Covered a processor outage, growing lag and replay", "evidence": "transcript or notes" }
+  ]
+}

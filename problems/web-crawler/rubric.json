@@ -1,0 +1,26 @@
+{
+  "problemId": "web-crawler",
+  "dimensions": [
+    "Problem framing",
+    "Technical breadth",
+    "Depth",
+    "Trade-offs",
+    "Realism",
+    "Communication",
+    "Ownership"
+  ],
+  "checklist": [
+    { "id": "clarify-purpose", "weight": 2, "point": "Asked what the crawl is for, page volume, content types and freshness", "evidence": "transcript" },
+    { "id": "estimates", "weight": 2, "point": "Estimated pages per second, bandwidth and storage per crawl", "evidence": "design.estimates" },
+    { "id": "frontier", "weight": 3, "point": "URL frontier that separates priority from per-host politeness, not one plain queue", "evidence": "design.components / dataModel" },
+    { "id": "politeness", "weight": 2, "point": "One owner per host (partitioned by host) with a next-allowed time, so two workers never hit one host together", "evidence": "design.components / notes" },
+    { "id": "robots", "weight": 1, "point": "Fetched and cached robots.txt with an expiry, and said what happens when it is unavailable", "evidence": "design.components / notes" },
+    { "id": "url-dedup", "weight": 2, "point": "Normalised URLs and checked a seen set at billions of entries (Bloom filter plus store, or partitioned store), noting false positives", "evidence": "design.dataModel / tradeoffs" },
+    { "id": "content-dedup", "weight": 1, "point": "Detected duplicate content by hash, or near duplicates by a similarity fingerprint", "evidence": "design.components" },
+    { "id": "fetch-parse-split", "weight": 2, "point": "Separate fetch and parse stages with storage or a queue between them, so that a crash or parser bug does not mean fetching again", "evidence": "design.connections" },
+    { "id": "traps", "weight": 2, "point": "Defended against traps and bad input: per-host page budgets, depth and size limits, timeouts", "evidence": "notes or transcript" },
+    { "id": "storage", "weight": 1, "point": "Raw pages compressed in blob storage in large files, with metadata kept separately", "evidence": "design.components / dataModel" },
+    { "id": "recrawl", "weight": 1, "point": "Recrawl schedule based on importance and how often a page changes", "evidence": "notes or transcript" },
+    { "id": "dns-recovery", "weight": 1, "point": "Cached DNS lookups, and kept the frontier durable with checkpoints so a lost worker's hosts move elsewhere", "evidence": "design.components / notes" }
+  ]
+}
